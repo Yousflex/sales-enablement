@@ -1,0 +1,125 @@
+[
+  {
+    "id": "company",
+    "step": 1,
+    "label": "Company basics",
+    "questions": [
+      {
+        "id": "companyName",
+        "label": "Company name",
+        "type": "text",
+        "answerField": "companyName"
+      },
+      {
+        "id": "segmentId",
+        "label": "Market segment",
+        "type": "select",
+        "answerField": "segmentId",
+        "optionsFrom": "segments"
+      },
+      {
+        "id": "icpId",
+        "label": "ICP archetype",
+        "type": "select",
+        "answerField": "icpId",
+        "optionsFrom": "icps"
+      }
+    ]
+  },
+  {
+    "id": "pain-and-trigger",
+    "step": 2,
+    "label": "Pains & trigger",
+    "questions": [
+      {
+        "id": "primaryPainPoints",
+        "label": "Primary pains",
+        "type": "multi-select",
+        "answerField": "primaryPainPoints",
+        "options": [
+          "inconsistent messaging across reps",
+          "slow onboarding of new sellers",
+          "no repeatable narrative"
+        ]
+      },
+      {
+        "id": "buyingTrigger",
+        "label": "Buying trigger",
+        "type": "select",
+        "answerField": "buyingTrigger",
+        "options": [
+          "new product launch",
+          "pipeline quality concerns",
+          "hiring first sales team"
+        ]
+      },
+      {
+        "id": "dealUrgency",
+        "label": "Deal urgency",
+        "type": "select",
+        "answerField": "dealUrgency",
+        "options": ["low", "medium", "high"]
+      }
+    ]
+  },
+  {
+    "id": "context",
+    "step": 3,
+    "label": "Context & constraints",
+    "questions": [
+      {
+        "id": "currentSolutionCompetitorId",
+        "label": "Current solution / main competitor",
+        "type": "select",
+        "answerField": "currentSolutionCompetitorId",
+        "optionsFrom": "competitors",
+        "optional": true
+      },
+      {
+        "id": "maturity",
+        "label": "Sales enablement maturity",
+        "type": "select",
+        "answerField": "maturity",
+        "options": [
+          "greenfield",
+          "replacing-spreadsheet",
+          "replacing-vendor"
+        ]
+      },
+      {
+        "id": "keyStakeholders",
+        "label": "Key stakeholders",
+        "type": "multi-select",
+        "answerField": "keyStakeholders",
+        "options": [
+          "VP Sales",
+          "Head of RevOps",
+          "Enablement lead",
+          "CFO",
+          "Founder / CEO"
+        ]
+      },
+      {
+        "id": "integrationNeeds",
+        "label": "Integration needs",
+        "type": "multi-select",
+        "answerField": "integrationNeeds",
+        "options": [
+          "Salesforce",
+          "HubSpot",
+          "Gong",
+          "Outreach / Salesloft"
+        ],
+        "optional": true
+      },
+      {
+        "id": "regulatoryConstraints",
+        "label": "Regulatory constraints",
+        "type": "multi-select",
+        "answerField": "regulatoryConstraints",
+        "options": ["None", "SOC2", "ISO27001", "HIPAA", "GDPR-heavy"],
+        "optional": true
+      }
+    ]
+  }
+]

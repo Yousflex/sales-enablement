@@ -1,0 +1,221 @@
+{
+  "segments": [
+    {
+      "id": "saas-midmarket",
+      "name": "Mid-market SaaS",
+      "description": "B2B SaaS companies with 100-1000 employees",
+      "icpArchetypes": ["revops-led", "founder-led"]
+    }
+  ],
+  "icpArchetypes": [
+    {
+      "id": "revops-led",
+      "name": "RevOps-led evaluation",
+      "segmentId": "saas-midmarket",
+      "firmographicSignals": ["dedicated RevOps team", "multi-region GTM"],
+      "typicalPains": [
+        "inconsistent messaging across reps",
+        "slow onboarding of new sellers"
+      ],
+      "buyingTriggers": ["new product launch", "pipeline quality concerns"]
+    },
+    {
+      "id": "founder-led",
+      "name": "Founder-led sales",
+      "segmentId": "saas-midmarket",
+      "firmographicSignals": ["sub-200 employees", "no RevOps function"],
+      "typicalPains": ["founder is bottleneck", "no repeatable narrative"],
+      "buyingTriggers": ["hiring first sales team"]
+    }
+  ],
+  "competitors": [
+    {
+      "id": "google-slides",
+      "name": "Google Slides",
+      "segmentOverlap": ["saas-midmarket"],
+      "positioning": "Generic presentation tool used as makeshift sales asset hub.",
+      "strengths": ["simple", "widely adopted"],
+      "weaknesses": ["no guidance", "no governance", "no usage analytics"]
+    },
+    {
+      "id": "seismic",
+      "name": "Seismic",
+      "segmentOverlap": ["saas-midmarket"],
+      "positioning": "Enterprise-grade sales enablement platform.",
+      "strengths": ["robust content management", "analytics"],
+      "weaknesses": ["complex", "heavy rollout", "overkill for lean teams"]
+    }
+  ],
+  "productModules": [
+    {
+      "id": "guided-flows",
+      "name": "Guided qualification flows",
+      "description": "Interactive flows that help reps qualify deals consistently.",
+      "differentiators": [
+        "codifies best-practice discovery",
+        "keeps reps on-message without scripts"
+      ],
+      "proofPoints": [
+        {
+          "id": "pp-onboarding-time",
+          "title": "50% faster onboarding",
+          "description": "New reps reached quota in 3 months instead of 6.",
+          "segmentIds": ["saas-midmarket"],
+          "icpIds": ["revops-led"],
+          "modules": ["guided-flows"]
+        }
+      ]
+    },
+    {
+      "id": "slide-library",
+      "name": "Curated slide library",
+      "description": "Governed library of slides mapped to use cases.",
+      "differentiators": [
+        "central source of truth",
+        "mapped by segment, pain, and product"
+      ],
+      "proofPoints": [
+        {
+          "id": "pp-consistency",
+          "title": "Consistent messaging",
+          "description": "Reduced off-message decks by 70%.",
+          "segmentIds": ["saas-midmarket"],
+          "icpIds": ["revops-led", "founder-led"],
+          "modules": ["slide-library"]
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "id": "intro-overview",
+      "title": "Who we are & why this call",
+      "section": "intro",
+      "tags": ["intro", "agenda", "credibility"],
+      "bestFor": [],
+      "avoidIf": [],
+      "defaultTalkTrack": "Set context, confirm agenda, and anchor on their stated goals.",
+      "tweakTemplates": {
+        "emphasis": "Mention their segment and current tool (e.g., {{competitor}}) to signal relevance.",
+        "editCopy": "Customize the subtitle to mention {{segment}} and their top 1-2 pains."
+      }
+    },
+    {
+      "id": "problem-framing-inconsistent-messaging",
+      "title": "The cost of inconsistent messaging",
+      "section": "problem-framing",
+      "tags": ["pain", "messaging", "risk"],
+      "bestFor": [
+        {
+          "field": "primaryPainPoints",
+          "operator": "includes",
+          "value": "inconsistent messaging across reps"
+        }
+      ],
+      "avoidIf": [],
+      "defaultTalkTrack": "Quantify the impact of inconsistent narratives on win rates and ramp time.",
+      "tweakTemplates": {
+        "emphasis": "Add an example from a similar customer in {{segment}}.",
+        "swapProofPoints": "Use proof points tied to ramp time or win rate where possible."
+      }
+    },
+    {
+      "id": "solution-guided-flows",
+      "title": "Guided flows for consistent discovery",
+      "section": "solution-overview",
+      "tags": ["solution", "guided-flows", "process"],
+      "bestFor": [
+        {
+          "field": "icpId",
+          "operator": "equals",
+          "value": "revops-led"
+        }
+      ],
+      "avoidIf": [],
+      "defaultTalkTrack": "Show how guided flows operationalize your ideal discovery sequence.",
+      "tweakTemplates": {
+        "emphasis": "Call out how RevOps can update flows without retraining every rep.",
+        "swapProofPoints": "Highlight proof points that mention operational efficiency."
+      }
+    },
+    {
+      "id": "proof-onboarding",
+      "title": "Customer story: onboarding time cut in half",
+      "section": "proof",
+      "tags": ["proof", "onboarding", "guided-flows"],
+      "bestFor": [
+        {
+          "field": "dealUrgency",
+          "operator": "in",
+          "value": ["medium", "high"]
+        }
+      ],
+      "avoidIf": [],
+      "defaultTalkTrack": "Tell the story of a similar customer and how they ramped new reps faster.",
+      "tweakTemplates": {
+        "emphasis": "Swap the logo or anonymize to match {{segment}}.",
+        "swapProofPoints": "Use proof points aligned to ramp time or enablement efficiency."
+      }
+    }
+  ],
+  "slideRules": [
+    {
+      "id": "rule-intro-always",
+      "name": "Always show intro slide",
+      "description": "Intro slide is mandatory for all conversations.",
+      "mandatoryIf": [],
+      "recommendedIf": [],
+      "avoidIf": [],
+      "slideId": "intro-overview",
+      "baseScore": 100
+    },
+    {
+      "id": "rule-pain-inconsistent-messaging",
+      "name": "Highlight inconsistent messaging",
+      "description": "If inconsistent messaging is a key pain, show the problem framing slide.",
+      "mandatoryIf": [
+        {
+          "field": "primaryPainPoints",
+          "operator": "includes",
+          "value": "inconsistent messaging across reps"
+        }
+      ],
+      "recommendedIf": [],
+      "avoidIf": [],
+      "slideId": "problem-framing-inconsistent-messaging",
+      "baseScore": 80
+    },
+    {
+      "id": "rule-icp-revops-guided-flows",
+      "name": "Show guided flows for RevOps-led deals",
+      "description": "RevOps-led evaluations should see guided flows.",
+      "mandatoryIf": [],
+      "recommendedIf": [
+        {
+          "field": "icpId",
+          "operator": "equals",
+          "value": "revops-led"
+        }
+      ],
+      "avoidIf": [],
+      "slideId": "solution-guided-flows",
+      "baseScore": 70
+    },
+    {
+      "id": "rule-urgency-proof",
+      "name": "Proof for urgent deals",
+      "description": "Use strong proof when urgency is medium or high.",
+      "mandatoryIf": [],
+      "recommendedIf": [
+        {
+          "field": "dealUrgency",
+          "operator": "in",
+          "value": ["medium", "high"]
+        }
+      ],
+      "avoidIf": [],
+      "slideId": "proof-onboarding",
+      "baseScore": 60
+    }
+  ]
+}
